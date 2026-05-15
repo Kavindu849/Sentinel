@@ -1,0 +1,83 @@
+project_id = "library-management-system"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/*"]
+jwt_expiry = 3600
+enable_signup = false   # signups happen through the submit-membership-request edge function only
+
+[auth.email]
+enable_signup = false
+double_confirm_changes = true
+enable_confirmations = false
+secure_password_change = false
+max_frequency = "1s"
+
+[auth.mfa]
+max_enrolled_factors = 10
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[edge_runtime]
+enabled = true
+policy = "oneshot"
+inspector_port = 8083
+
+# Per-function settings
+[functions.verify-turnstile]
+verify_jwt = false   # called before login completes
+
+[functions.submit-membership-request]
+verify_jwt = false   # called by guests
+
+[functions.accept-invitation]
+verify_jwt = false   # called by invitees who don't have an account yet
+
+[functions.approve-membership]
+verify_jwt = true
+
+[functions.reject-membership]
+verify_jwt = true
+
+[functions.invite-staff]
+verify_jwt = true
+
+[functions.create-library]
+verify_jwt = true
+
+[functions.borrow-request]
+verify_jwt = true
+
+[functions.approve-borrow-request]
+verify_jwt = true
+
+[functions.issue-copy]
+verify_jwt = true
+
+[functions.return-copy]
+verify_jwt = true
+
+[functions.new-catalog-request]
+verify_jwt = true
+
+[functions.approve-new-catalog-request]
+verify_jwt = true

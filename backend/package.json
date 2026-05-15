@@ -1,0 +1,28 @@
+{
+  "name": "library-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backend for the Security-Aware Municipal Library Management System (Postgres migrations, Supabase Edge Functions, dev scripts).",
+  "type": "module",
+  "scripts": {
+    "db:push": "supabase db push",
+    "db:reset": "supabase db reset",
+    "db:diff": "supabase db diff",
+    "fn:serve": "supabase functions serve --env-file ./.env --no-verify-jwt",
+    "fn:deploy": "supabase functions deploy --import-map ./supabase/functions/_shared/import_map.json",
+    "fn:deploy:one": "supabase functions deploy --import-map ./supabase/functions/_shared/import_map.json",
+    "types:gen": "supabase gen types typescript --linked > shared/db-types.ts",
+    "create-sysadmin": "node scripts/create-sysadmin.mjs",
+    "configure-otp-secret": "node scripts/configure-otp-secret.mjs",
+    "secrets:set": "supabase secrets set --env-file ./.env",
+    "link": "supabase link"
+  },
+  "devDependencies": {
+    "pg": "^8.13.1",
+    "supabase": "^2.98.2"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "dotenv": "^16.4.5"
+  }
+}
